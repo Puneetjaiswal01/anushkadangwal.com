@@ -1,8 +1,8 @@
-# A little love for 29 November
+# A universe for Anushka
 
-The former multi-room app has been replaced with one focused good-luck page for Anushka’s CAT exam on **29 November 2026**, using the date supplied by the owner. It wishes her a calm day and reminds her that no result changes how loved she is. The page includes a personal note dialog, seven original gentle reminders, and three optional care notes. It has no study tools, scoring, countdown, relationship sections, date invitation, music or external embeds.
+A public, midnight-blue and gold good-luck website from Puneet for Anushka’s CAT exam on **29 November 2026**, using the date supplied by the owner. Seven interactive stars hold personal blessings. An inclusive prayer, a fully visible personal letter, four rotating reminders, and a final wish affirm that no result changes how loved she is. The footer reads **Powered by your Puneet**.
 
-The familiar fixed entry code remains **0205**. This is a browser-level gift welcome lock, not server authentication or email OTP. A tab’s unlocked state is remembered in sessionStorage. Previous browser-local writing is not read or deleted by this page.
+The previous welcome gate and entry code have been removed. Everyone can open the page directly, including in a fresh tab. No account, email, passcode, or browser storage is needed. Sharing uses the device share sheet, or copies the public URL when supported, and only happens after a visitor presses the share button. No analytics, external players, or automatic messages are included.
 
 ## Run and verify
 
@@ -12,8 +12,8 @@ npm run build
 npm run preview
 ```
 
-`npm test` runs the focused Playwright checks against a production preview at4173; `SITE_URL` can override the address. This cloud environment supplies Playwright and Chromium. Tests cover code entry, letter dialog/focus, reminders, the supplied exam date, phone/desktop layout and offline use.
+`npm test` runs Playwright checks against a production preview at port4173; `SITE_URL` can override the address. This cloud environment supplies Playwright and Chromium. Tests cover direct public entry, all seven blessings, the visible letter, reminders, sharing outcomes, phone/tablet/desktop layouts, reduced motion, and offline access.
 
-Pushes to main deploy through the existing Vercel integration. GitHub Actions independently verifies the exact compiled assets, install icons, manifest and offline worker, and confirms the retired music/auth paths are unavailable.
+Pushes to main deploy through the existing Vercel integration. GitHub Actions independently verifies the exact compiled assets, public metadata, celestial art, install icons, manifest and offline worker at the live domain. The retired music and auth endpoints remain absent.
 
-The smiling-A icon and Safari Add to Home Screen support remain. A versioned offline shell replaces old app caches after the new worker activates. No personal writing is uploaded, no analytics or third-party players are included, and nothing is sent automatically.
+The matching celestial icon supports Safari Add to Home Screen. A versioned offline shell includes the local artwork and fonts, replaces older app caches after activation, and keeps the page public offline too. No personal writing is collected or read from past app versions.

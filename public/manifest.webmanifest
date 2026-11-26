@@ -1,13 +1,13 @@
 {
   "id": "/",
-  "name": "Always, Anushka",
+  "name": "A Universe for Anushka",
   "short_name": "Anushka",
-  "description": "A little love for Anushka\u2019s exam on 29 November. All the best, with all my love.",
+  "description": "Every blessing for 29 November. All the luck, all the love. Powered by your Puneet.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#faf6f1",
-  "theme_color": "#faf6f1",
+  "background_color": "#06111d",
+  "theme_color": "#06111d",
   "lang": "en",
   "icons": [
     {

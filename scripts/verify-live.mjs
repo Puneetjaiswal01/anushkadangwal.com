@@ -17,6 +17,13 @@ for (let attempt = 1; attempt <= 24; attempt++) {
     );
     if (!response.ok) throw new Error(`Homepage returned ${response.status}`);
     const live = await response.text();
+    if (
+      /noindex/i.test(response.headers.get("x-robots-tag") || "") ||
+      /name="robots"[^>]*noindex/i.test(live)
+    )
+      throw new Error("The new public page still has an indexing restriction.");
+    if (!live.includes("All the luck. All the love. For Anushka."))
+      throw new Error("The public good-luck page metadata is missing.");
     if (!assets.every((asset) => live.includes(asset)))
       throw new Error("The deployed page is still from a different build.");
     for (const asset of assets) {
@@ -45,6 +52,26 @@ for (let attempt = 1; attempt <= 24; attempt++) {
       )
         throw new Error("Install icon missing: " + icon.src);
     }
+    for (const art of ["/art/midnight-orbit.svg", "/favicon.svg"]) {
+      const response = await fetch(base + art, {
+        signal: AbortSignal.timeout(15000),
+      });
+      if (
+        !response.ok ||
+        !(response.headers.get("content-type") || "").startsWith(
+          "image/svg+xml",
+        )
+      )
+        throw new Error("Celestial artwork missing: " + art);
+    }
+    const preview = await fetch(base + "/social-wish.png", {
+      signal: AbortSignal.timeout(15000),
+    });
+    if (
+      !preview.ok ||
+      !(preview.headers.get("content-type") || "").startsWith("image/png")
+    )
+      throw new Error("The public sharing preview is missing.");
     const worker = await fetch(base + "/sw.js", {
       signal: AbortSignal.timeout(15000),
     });
@@ -63,7 +90,7 @@ for (let attempt = 1; attempt <= 24; attempt++) {
     if (![404, 410].includes(oldAuth.status))
       throw new Error("The unused email-login endpoint should remain removed.");
     console.log(
-      `Verified the exam-wish page, compiled assets, install icons and offline worker at ${base}`,
+      `Verified the public good-luck page, exact compiled assets, celestial artwork, install icons and offline worker at ${base}`,
     );
     process.exit(0);
   } catch (error) {

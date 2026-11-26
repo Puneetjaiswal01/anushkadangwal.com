@@ -19,6 +19,8 @@ const files = (await walk(output))
     (file) =>
       file === "index.html" ||
       file === "manifest.webmanifest" ||
+      file === "favicon.svg" ||
+      /^art\/.*\.svg$/.test(file) ||
       /^assets\/.*\.(?:js|css|woff2?|ttf|otf)$/.test(file) ||
       /^icons\/.*\.png$/.test(file),
   )
@@ -26,6 +28,8 @@ const files = (await walk(output))
 for (const required of [
   "index.html",
   "manifest.webmanifest",
+  "favicon.svg",
+  "art/midnight-orbit.svg",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/maskable-512.png",
