@@ -55,7 +55,7 @@ export default function WelcomeGate({ children }) {
       setShow(false);
       setOpenedOnce(true);
       setUnlocked(true);
-      document.title = "Always Anushka — your little world";
+      document.title = "All the best, Anushka — 29 November";
       window.scrollTo(0, 0);
     } catch {
       setError(

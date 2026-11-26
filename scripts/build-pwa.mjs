@@ -20,8 +20,7 @@ const files = (await walk(output))
       file === "index.html" ||
       file === "manifest.webmanifest" ||
       /^assets\/.*\.(?:js|css|woff2?|ttf|otf)$/.test(file) ||
-      /^icons\/.*\.png$/.test(file) ||
-      file === "audio/a-little-place-to-land.mp3",
+      /^icons\/.*\.png$/.test(file),
   )
   .sort();
 for (const required of [
@@ -30,7 +29,6 @@ for (const required of [
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/maskable-512.png",
-  "audio/a-little-place-to-land.mp3",
 ]) {
   if (!files.includes(required))
     throw new Error(`PWA build is missing ${required}`);
@@ -49,7 +47,7 @@ const SHELL = ${JSON.stringify(urls, null, 2)};
 const KNOWN_PATHS = new Set(SHELL);
 self.addEventListener("install", event => {
   // addAll is transactional: a missing file prevents an incomplete shell from installing.
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
@@ -58,22 +56,6 @@ self.addEventListener("activate", event => {
     await self.clients.claim();
   })());
 });
-async function audioRange(response, range) {
-  const match = /^bytes=(\\d*)-(\\d*)$/.exec(range.trim());
-  const bytes = await response.arrayBuffer();
-  const size = bytes.byteLength;
-  if (!match || (!match[1] && !match[2])) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + size } });
-  let start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
-  let end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
-  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || start > end || start >= size) {
-    return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + size } });
-  }
-  return new Response(bytes.slice(start, end + 1), { status: 206, headers: {
-    "Content-Type": response.headers.get("Content-Type") || "audio/mpeg",
-    "Accept-Ranges": "bytes", "Content-Range": "bytes " + start + "-" + end + "/" + size,
-    "Content-Length": String(end - start + 1)
-  } });
-}
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
@@ -98,7 +80,6 @@ self.addEventListener("fetch", event => {
     const key = url.origin + url.pathname;
     const cached = await cache.match(key);
     if (cached) {
-      if (request.headers.has("Range") && url.pathname.endsWith(".mp3")) return audioRange(cached, request.headers.get("Range"));
       return cached;
     }
     const response = await fetch(request);
@@ -109,5 +90,5 @@ self.addEventListener("fetch", event => {
 `;
 await writeFile(path.join(output, "sw.js"), worker);
 console.log(
-  `Built offline shell ${version}: ${urls.length} local files, including the original instrumental.`,
+  `Built offline shell ${version}: ${urls.length} local files, for Anushka’s exam wish.`,
 );

@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
 const base = "https://anushkadangwal.com";
 const built = readFileSync("dist/index.html", "utf8");
 const assets = [...built.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)].map(
@@ -29,17 +28,6 @@ for (let attempt = 1; attempt <= 24; attempt++) {
       if ((response.headers.get("content-type") || "").includes("text/html"))
         throw new Error(`Expected an asset, received HTML: ${asset}`);
     }
-    const song = "/audio/a-little-place-to-land.mp3";
-    const music = await fetch(base + song, {
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!music.ok) throw new Error(`Music returned ${music.status}`);
-    const liveMusic = Buffer.from(await music.arrayBuffer());
-    const digest = (data) => createHash("sha256").update(data).digest("hex");
-    if (digest(liveMusic) !== digest(readFileSync("public" + song)))
-      throw new Error(
-        "The published instrumental does not match this release.",
-      );
     const manifestResponse = await fetch(base + "/manifest.webmanifest", {
       signal: AbortSignal.timeout(15000),
     });
@@ -62,6 +50,12 @@ for (let attempt = 1; attempt <= 24; attempt++) {
     });
     if (!worker.ok || !(await worker.text()).includes("anushka-shell-"))
       throw new Error("Offline app worker missing.");
+    const oldMusic = await fetch(base + "/audio/a-little-place-to-land.mp3", {
+      method: "HEAD",
+      signal: AbortSignal.timeout(15000),
+    });
+    if (![404, 410].includes(oldMusic.status))
+      throw new Error("The removed music file is still available.");
     const oldAuth = await fetch(base + "/api/auth", {
       method: "HEAD",
       signal: AbortSignal.timeout(15000),
@@ -69,7 +63,7 @@ for (let attempt = 1; attempt <= 24; attempt++) {
     if (![404, 410].includes(oldAuth.status))
       throw new Error("The unused email-login endpoint should remain removed.");
     console.log(
-      `Verified the new Anushka app, compiled assets, local music, install icons and offline worker at ${base}`,
+      `Verified the exam-wish page, compiled assets, install icons and offline worker at ${base}`,
     );
     process.exit(0);
   } catch (error) {
