@@ -1,22 +1,9 @@
 {
-  "name": "always-anushka",
-  "version": "3.0.0",
+  "name": "empty-site",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/build-pwa.mjs",
-    "preview": "vite preview --host 0.0.0.0",
-    "test": "node tests/app.cjs"
-  },
-  "dependencies": {
-    "@fontsource/instrument-serif": "^5.3.0",
-    "@fontsource/manrope": "^5.3.0",
-    "@fontsource/syne": "^5.3.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
-  },
-  "devDependencies": {
-    "vite": "^7.2.0"
+    "build": "node scripts/build.mjs"
   }
 }
