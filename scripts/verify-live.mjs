@@ -18,8 +18,8 @@ for (let attempt = 1; attempt <= 24; attempt++) {
     });
     if (!response.ok) throw new Error(`Homepage returned ${response.status}`);
     const html = (await response.text()).trim();
-    if (html !== built || !/<body>\s*<\/body>/i.test(html))
-      throw new Error("The blank page has not deployed yet.");
+    if (html !== built)
+      throw new Error("The single-quote page has not deployed yet.");
     const worker = await fetch(base + "/sw.js", { signal: AbortSignal.timeout(15000) });
     if (!worker.ok || (await worker.text()).trim() !== retiredWorker)
       throw new Error("The offline-app retirement worker is not deployed yet.");
@@ -28,7 +28,7 @@ for (let attempt = 1; attempt <= 24; attempt++) {
       if (![404, 410].includes(response.status))
         throw new Error(`Removed content returned ${response.status}: ${path}`);
     }
-    console.log(`Verified the blank page, retired offline worker, and removal of former content at ${base}`);
+    console.log(`Verified the single-quote page, retired offline worker, and removal of former content at ${base}`);
     process.exit(0);
   } catch (error) {
     reason = error.message;
@@ -36,4 +36,4 @@ for (let attempt = 1; attempt <= 24; attempt++) {
   }
   if (attempt < 24) await new Promise(resolve => setTimeout(resolve, 15000));
 }
-throw new Error(`Could not verify the live removal: ${reason}`);
+throw new Error(`Could not verify the live quote page: ${reason}`);

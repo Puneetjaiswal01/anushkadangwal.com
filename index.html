@@ -5,8 +5,30 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <link rel="icon" href="data:," />
-    <title></title>
-    <style>html { background: #fff; color-scheme: light; } body { margin: 0; }</style>
+    <title>Love and the future</title>
+    <style>
+      * { box-sizing: border-box; }
+      html { background: #f7f5f0; color-scheme: light; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: clamp(28px, 7vw, 96px);
+        color: #48463f;
+      }
+      main { width: 100%; }
+      blockquote {
+        max-width: 24ch;
+        margin: 0 auto;
+        font: italic 400 clamp(28px, 4.5vw, 48px) / 1.5 Georgia, "Times New Roman", serif;
+        text-align: center;
+        text-wrap: balance;
+      }
+      p { margin: 0; }
+      ::selection { color: #302e29; background: #e3ddce; }
+    </style>
     <script>
       // Retire the previous offline app without reading personal browser data.
       if ("caches" in window) {
@@ -21,5 +43,11 @@
       }
     </script>
   </head>
-  <body></body>
+  <body>
+    <main>
+      <blockquote>
+        <p>Some love becomes a memory. The future still holds room for joy.</p>
+      </blockquote>
+    </main>
+  </body>
 </html>
